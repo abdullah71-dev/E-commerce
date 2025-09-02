@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>إتمام الدفع</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="mini-header">
+    <div class="logo" onclick="location.href='home.html'">متجري</div>
+  </header>
+
+  <main class="container checkout-page">
+    <h1>معلومات الشحن والدفع</h1>
+
+    <form id="checkout-form" class="checkout-form">
+      <label>الاسم الكامل</label>
+      <input id="full-name" required>
+
+      <label>العنوان</label>
+      <input id="address" required>
+
+      <label>المدينة</label>
+      <input id="city" required>
+
+      <label>رقم الهاتف</label>
+      <input id="phone" required>
+
+      <label>طريقة الدفع</label>
+      <select id="payment">
+        <option>بطاقة ائتمان وهمية</option>
+        <option>الدفع عند الاستلام</option>
+      </select>
+
+      <button class="btn big" type="submit">تأكيد الطلب</button>
+    </form>
+  </main>
+
+  <script src="cart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // حماية: تأكد من تسجيل دخول
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    if (!currentUser) {
+      alert('يرجى تسجيل الدخول للدفع');
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('checkout-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      completeOrder(10); // شحن ثابت 10$
+    });
+  </script>
+</body>
+</html>

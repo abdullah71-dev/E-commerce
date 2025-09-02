@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>طلباتي</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo">متجري</div>
+    <div class="header-actions">
+      <button class="btn ghost" onclick="location.href='home.html'">العودة للمتجر</button>
+      <button class="btn" onclick="location.href='cart.html'">السلة</button>
+    </div>
+  </header>
+
+  <main class="container orders-page">
+    <h1>طلباتي</h1>
+    <div id="orders-list" class="orders-container"></div>
+  </main>
+
+  <footer class="site-footer">© <span id="year"></span> متجري</footer>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script src="order.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

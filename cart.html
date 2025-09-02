@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>عربة التسوق</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="mini-header">
+    <div class="logo" onclick="location.href='home.html'">متجري</div>
+    <div>
+      <button class="btn outline" onclick="location.href='index.html'">دخول</button>
+    </div>
+  </header>
+
+  <main class="container cart-page">
+    <h1>عربة التسوق</h1>
+    <div id="cart-list"></div>
+
+    <aside class="cart-summary">
+      <h3>ملخص الطلب</h3>
+      <p>العناصر: <span id="summary-count">0</span></p>
+      <p>المجموع الجزئي: <span id="summary-subtotal">0</span></p>
+      <p>الشحن: <span id="summary-shipping">10$</span></p>
+      <h2>الإجمالي: <span id="summary-total">0</span></h2>
+      <button class="btn big" id="checkout-btn">متابعة الدفع</button>
+    </aside>
+  </main>
+
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    renderCartPage();
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      // يتطلب تسجيل دخول قبل الـ checkout
+      const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      if (!currentUser) {
+        if (!confirm('يجب تسجيل الدخول لمتابعة الدفع. هل تريد التسجيل/الدخول الآن؟')) return;
+        window.location.href = 'index.html';
+        return;
+      }
+      window.location.href = 'checkout.html';
+    });
+  </script>
+</body>
+</html>

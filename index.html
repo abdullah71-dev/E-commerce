@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول / إنشاء حساب</title>
+<style>
+    body {
+        font-family: Tahoma, Arial, sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        width: 350px;
+        text-align: center;
+    }
+    h2 {
+        margin-bottom: 15px;
+        color: #007bff;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+    button {
+        width: 95%;
+        padding: 10px;
+        margin-top: 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+    button:hover {
+        background: #0056b3;
+    }
+    .toggle-link {
+        color: #007bff;
+        cursor: pointer;
+        display: block;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+    .error {
+        color: red;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="loginForm">
+    <h2>تسجيل الدخول</h2>
+    <input type="text" id="loginUser" placeholder="اسم المستخدم">
+    <input type="password" id="loginPass" placeholder="كلمة المرور">
+    <button onclick="login()">دخول</button>
+    <div id="loginError" class="error"></div>
+    <span class="toggle-link" onclick="toggleForm()">إنشاء حساب جديد</span>
+</div>
+
+<div class="container" id="registerForm" style="display:none;">
+    <h2>إنشاء حساب</h2>
+    <input type="text" id="regUser" placeholder="اسم المستخدم">
+    <input type="password" id="regPass" placeholder="كلمة المرور">
+    <button onclick="register()">تسجيل</button>
+    <div id="regError" class="error"></div>
+    <span class="toggle-link" onclick="toggleForm()">تسجيل الدخول</span>
+</div>
+
+<script>
+    const adminUser = "admin";
+    const adminPass = "1234";
+
+    function toggleForm() {
+        document.getElementById("loginForm").style.display =
+            document.getElementById("loginForm").style.display === "none" ? "block" : "none";
+        document.getElementById("registerForm").style.display =
+            document.getElementById("registerForm").style.display === "none" ? "block" : "none";
+    }
+
+    function login() {
+        let username = document.getElementById("loginUser").value.trim();
+        let password = document.getElementById("loginPass").value.trim();
+        let error = document.getElementById("loginError");
+
+        if (!username || !password) {
+            error.textContent = "⚠️ أدخل اسم المستخدم وكلمة المرور.";
+            return;
+        }
+
+        if (username === adminUser && password === adminPass) {
+            sessionStorage.setItem("isAdmin", "true");
+            window.location.href = "admin.html";
+            return;
+        }
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        let found = users.find(u => u.username === username && u.password === password);
+
+        if (found) {
+            sessionStorage.setItem("isAdmin", "false");
+            sessionStorage.setItem("username", username);
+            window.location.href = "home.html";
+        } else {
+            error.textContent = "❌ بيانات الدخول غير صحيحة.";
+        }
+    }
+
+    function register() {
+        let username = document.getElementById("regUser").value.trim();
+        let password = document.getElementById("regPass").value.trim();
+        let error = document.getElementById("regError");
+
+        if (!username || !password) {
+            error.textContent = "⚠️ أدخل اسم المستخدم وكلمة المرور.";
+            return;
+        }
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        if (users.some(u => u.username === username)) {
+            error.textContent = "⚠️ اسم المستخدم مسجل بالفعل.";
+            return;
+        }
+
+        users.push({ username, password });
+        localStorage.setItem("users", JSON.stringify(users));
+
+        alert("✅ تم إنشاء الحساب بنجاح. يمكنك تسجيل الدخول الآن.");
+        toggleForm();
+    }
+</script>
+
+</body>
+</html>

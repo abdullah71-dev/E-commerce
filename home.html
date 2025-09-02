@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>المتجر - الرئيسية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo" onclick="location.href='home.html'">متجري</div>
+
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="ابحث عن منتج..." oninput="liveSearch()" />
+      <div id="search-suggestions" class="suggestions"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn ghost" onclick="location.href='order.html'">طلباتي</button>
+      <button class="btn" onclick="location.href='cart.html'">🛒 <span id="cart-count">0</span></button>
+      <button class="btn outline" id="login-btn" onclick="location.href='index.html'">دخول</button>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="hero-text">
+      <h1>أهلاً بك في المتجر</h1>
+      <p>تسوق منتجات مميزة — توصيل سريع — خدمة عملاء</p>
+      <button class="btn big" onclick="scrollToProducts()">تسوق الآن</button>
+    </div>
+    <div class="hero-image">
+    </div>
+  </section>
+
+  <main class="container">
+    <h2>الفئات</h2>
+    <div class="categories">
+      <button class="chip" onclick="filterByCategory('كل')">كل</button>
+      <button class="chip" onclick="filterByCategory('إلكترونيات')">إلكترونيات</button>
+      <button class="chip" onclick="filterByCategory('أزياء')">أزياء</button>
+      <button class="chip" onclick="filterByCategory('منزل')">منزل</button>
+      <button class="chip" onclick="filterByCategory('كتب')">كتب</button>
+    </div>
+
+    <h2 id="section-title">المنتجات</h2>
+    <div id="products-grid" class="products-grid"></div>
+
+
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="m-name"></h2>
+    <img id="m-image" style="max-width:200px;display:block;margin:10px 0;" alt="Product Image">
+    <p><strong>السعر:</strong> <span id="m-price"></span> جنيه</p>
+    <p><strong>الفئة:</strong> <span id="m-category"></span></p>
+    <p id="m-desc"></p>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+
+    © <span id="year"></span> Abdullah Mohamed
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    getProducts();
+    renderProducts(getProducts());
+    updateCartCount();
+  </script>
+</body>
+</html>

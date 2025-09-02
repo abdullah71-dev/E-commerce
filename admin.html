@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>لوحة تحكم المشرف</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+      <h2>لوحة المشرف</h2>
+      <ul>
+        <li onclick="showSection('products')">📦 المنتجات</li>
+        <li onclick="showSection('orders')">🛒 الطلبات</li>
+        <li onclick="logoutAdmin()">🚪 تسجيل خروج</li>
+      </ul>
+    </aside>
+
+    <!-- المحتوى -->
+    <main class="content container">
+      <!-- قسم المنتجات -->
+      <section id="products" class="section active">
+        <h2>إدارة المنتجات</h2>
+        <form id="admin-form" class="admin-form">
+          <input id="p-name" placeholder="اسم المنتج" required>
+          <input id="p-price" type="number" placeholder="السعر" required>
+          <input id="p-category" placeholder="الفئة" required>
+          <input id="p-image" placeholder="رابط الصورة" required>
+          <textarea id="p-desc" placeholder="وصف المنتج"></textarea>
+          <div style="display:flex;gap:8px">
+            <button type="submit" class="btn">إضافة منتج</button>
+            <button id="admin-reset" type="button" class="btn ghost">إلغاء</button>
+          </div>
+        </form>
+        <div id="admin-list" class="admin-list"></div>
+      </section>
+
+      <!-- قسم الطلبات -->
+      <section id="orders" class="section">
+        <h2>قائمة الطلبات</h2>
+        <div id="orders-admin-list" class="orders-admin-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- الأكواد -->
+  <script src="admin.js"></script>
+</body>
+</html>
